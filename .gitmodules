@@ -1,0 +1,9 @@
+[submodule "deps/HLSLcc"]
+	path = deps/HLSLcc
+	url = https://github.com/rhelmot/HLSLcc.git
+[submodule "deps/smol-v"]
+	path = deps/smol-v
+	url = https://github.com/rhelmot/smol-v.git
+[submodule "deps/UnityPy"]
+	path = deps/UnityPy
+	url = https://github.com/rhelmot/UnityPy.git
