@@ -22,7 +22,7 @@ deps unar
 deps rm
 deps realpath
 deps cp
-deps python3
+deps python3.14
 
 if [[ "${#missing}" != 0 ]]; then
     for msg in "${missing[@]}"; do
