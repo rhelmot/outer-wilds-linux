@@ -70,6 +70,7 @@ def restore(
         name_offset = append(name.encode() + b"\0")
         variable_name = append(b"$Element\0" if structured else b"_raw_data\0")
         element = append(
+            # variable types
             struct.pack(
                 "<6HI",
                 0 if structured else 1,
@@ -85,6 +86,7 @@ def restore(
         if major == 5:
             variable += bytes(16)
         variables = append(variable)
+        # constant buffers
         struct.pack_into(
             "<6I",
             reflection,
@@ -98,31 +100,33 @@ def restore(
         )
     for index, resource in enumerate(resources):
         name = append(resource.name.encode() + b"\0")
+        # resource binding
         struct.pack_into(
             "<8I",
-            reflection,
-            resource_table + index * 32,
-            name,
-            resource.kind,
-            resource.returns,
-            resource.dimension,
-            0xFFFFFFFF,
-            resource.binding,
-            1,
-            0,
+            reflection,  # dest
+            resource_table + index * 32,  # dest offset
+            name,  # name offset
+            resource.kind,  # shader input type
+            resource.returns,  # resource return type
+            resource.dimension,  # resource view dimension
+            0xFFFFFFFF,  # number of samples
+            resource.binding,  # bind point
+            1,  # bind count
+            0,  # shader input flags
         )
     creator = append(b"unify\0")
+    # rdef chunk
     struct.pack_into(
         "<7I",
-        reflection,
-        0,
-        len(records),
-        28,
-        len(resources),
-        resource_table,
-        major << 8,
-        0,
-        creator,
+        reflection,  # dest
+        0,  # dest offset
+        len(records), # constant buffer count
+        28,  # byte offset to first constant buffer
+        len(resources),  # resource binding count
+        resource_table,  # byte offset to first resource binding description
+        major << 8,  # minor/major version numer PLUS program type field...?
+        0,  # flags
+        creator,  # creator string offset
     )
     container.append((b"RDEF", bytes(reflection)))
     output = bytearray(

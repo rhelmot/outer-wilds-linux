@@ -70,6 +70,9 @@ if [[ -e "$DST" ]]; then
     rm -rf "$DST"
 fi
 
+SCRATCH="/tmp/scratch"
+mkdir -p "$SCRATCH"
+
 log "Copying installation"
 mkdir "$DST"
 cd "$DST"
@@ -77,18 +80,16 @@ cp -r "$SRC/OuterWilds_Data" "."
 rm OuterWilds_Data/Plugins/x86_64/*.dll
 
 log "Setting up temporary python venv"
-SCRATCH="/tmp/scratch"
-mkdir -p "$SCRATCH"
-VENV="$SCRATCH/env"
-[[ -d "$VENV" ]] || python3 -m venv "$VENV"
-. "$VENV/bin/activate"
-pip install "$DEPS"/unitypy*.whl
-export PYTHONPATH="$PYTHONPATH:$DEPS"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$DEPS"
-export PATH="$PATH:$DEPS"
+# VENV="$SCRATCH/env"
+# [[ -d "$VENV" ]] || python3 -m venv "$VENV"
+# . "$VENV/bin/activate"
+# pip install "$DEPS"/unitypy*.whl
+# export PYTHONPATH="$PYTHONPATH:$DEPS"
+# export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$DEPS"
+# export PATH="$PATH:$DEPS"
 
-log "Patching directx shaders to vulkan"
-python3 -m shader_conversion "$SRC/OuterWilds_Data" "$DST/OuterWilds_Data" --compiler "$(realpath "$DEPS/unify-shaderc")" --cache "$SCRATCH/cache"
+# log "Patching directx shaders to vulkan"
+# python3 -m shader_conversion "$SRC/OuterWilds_Data" "$DST/OuterWilds_Data" --compiler "$(realpath "$DEPS/unify-shaderc")" --cache "$SCRATCH/cache"
 
 if ! [[ -d "$SCRATCH/runtime" ]]; then
     log "Downloading unity linux runtime"
